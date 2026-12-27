@@ -308,7 +308,7 @@ def check_poster(outline: InfographicOutline, fit: Fit, items: list[dict], langu
     """Problems code can see in an outline, worded for the repair prompt."""
     problems = list(fit.refused)
     context = "\n".join(f"{i.get('text', '')} {i.get('value', '')} {i.get('date', '')}" for i in items)
-    name = {"ar": "Arabic", "en": "English"}.get(language, "")
+    name = {"ar": "Arabic", "en": "English", "pt": "Brazilian Portuguese"}.get(language, "")
 
     texts = [("title", outline.title), ("subtitle", outline.subtitle), ("takeaway", outline.takeaway)]
     for kind, text in texts:

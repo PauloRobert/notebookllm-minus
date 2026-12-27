@@ -10,7 +10,7 @@ import string
 
 import pytest
 
-LANGS = ("en", "ar")
+LANGS = ("en", "ar", "pt")
 GROUPS = ("rag", "chat", "studio")
 
 # The prompts whose output a reader sees, or that feed one (the planner's
@@ -56,15 +56,17 @@ def test_both_languages_have_the_same_prompts(group):
     """A key missing in one language is an AttributeError the first time a
     notebook in that language reaches it."""
     assert set(public_prompts("en", group)) == set(public_prompts("ar", group))
+    assert set(public_prompts("en", group)) == set(public_prompts("pt", group))
 
 
 @pytest.mark.parametrize("group", GROUPS)
 def test_both_languages_take_the_same_placeholders(group):
     """The code formats both with the same variables; a placeholder renamed in
     one translation is a KeyError in that language only."""
-    en, ar = public_prompts("en", group), public_prompts("ar", group)
+    en, ar, pt = (public_prompts(lang, group) for lang in LANGS)
     for key in en:
         assert placeholders(en[key]) == placeholders(ar[key]), f"{group}.{key}"
+        assert placeholders(en[key]) == placeholders(pt[key]), f"{group}.{key}"
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -105,7 +107,7 @@ def test_the_planner_keeps_the_message_language(lang):
     both rewritten fields."""
     text = module(lang, "rag").plan_prompt
     assert "standalone_query" in text and "sub_query" in text
-    marker = {"en": "Never translate them", "ar": "لا تترجمها أبدًا"}[lang]
+    marker = {"en": "Never translate them", "ar": "لا تترجمها أبدًا", "pt": "Nunca os traduza"}[lang]
     assert marker in text
 
 
