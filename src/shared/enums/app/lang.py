@@ -11,3 +11,4 @@ class Language(str, Enum):
 
     EN = "en"
     AR = "ar"  # right-to-left; the UI flips direction on this
+    PT = "pt"  # Brazilian Portuguese
